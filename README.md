@@ -12,10 +12,10 @@ LOTL attackers use trusted, built-in tools such as PowerShell, certutil, curl or
 
 | Signal | What it means | Points |
 |---|---|---|
-| New parent > child program pair on this host | Program A has never started program B on this machine before | 3 |
-| User never ran this program before | This user has never used it in the baseline | 2 |
-| Unusual hour for this user | This user is not normally active at this hour | 1 |
-| Each risky command-line pattern | The command contains something like a hidden window, a download or a reverse shell (each match adds 3) | 3 |
+| New parent > child program pair on this host | If program A has never started program B on this machine before | 3 |
+| User never ran this program before | If this user has never used it in the baseline | 2 |
+| Unusual hour for this user | If this user is not normally active at this hour | 1 |
+| Each risky command-line pattern | If the command contains something like a hidden window, a download or a reverse shell (each match adds 3) | 3 |
 
 A score of 4 or more raises a MEDIUM alert, and 7 or more a HIGH alert. An unknown parent is not counted as a new pair.
 
