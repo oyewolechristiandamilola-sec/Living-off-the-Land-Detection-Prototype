@@ -35,6 +35,9 @@ It generates simulated logs (the kali, amaka and PC-FINANCE names are made up an
 
 Requires a working Wazuh manager.
 
+See the [Wazuh installation guide](https://documentation.wazuh.com/current/installation-guide/index.html) to set one up. Run all commands below from the same folder as the script, because `baseline.json` and `telegram.json` are read from there.
+
+
 1. Install auditd and record program launches by logged-in users:
 
 ```bash
@@ -67,9 +70,9 @@ sudo python3 lotl_monitor.py detect /var/ossec/logs/archives/archives.json
 sudo python3 lotl_monitor.py watch  /var/ossec/logs/archives/archives.json
 ```
 
-![Live Watch output](Lotl-detection-Img/live-watch.png)
+![Live watch output](Lotl-detection-Img/live-watch.png)
 
-The audit rule is lost on reboot unless saved in `/etc/audit/rules.d/`. Full logging uses disk space, so turn it off when you are done.
+*Live test on Kali: running `curl` in the right terminal triggers an alert on the left within seconds. The score of 6 comes from a new program, an unusual hour and a web fetch.*
 
 ## Telegram alerts (optional)
 
@@ -84,17 +87,18 @@ chmod 600 telegram.json
 sudo python3 lotl_monitor.py telegram-test
 ```
 
-![Telegram Alert output](Lotl-detection-Img/telegram-alert.png)
+![Telegram alert](Lotl-detection-Img/telegram-alert.png)
 
-Alerts send hostnames and command lines to Telegram. Only some passwords and tokens are masked.
+*The same kind of alert delivered to Telegram, with the host, user, command and the reasons for the score.*
+
+Never share or upload `telegram.json`. It contains your bot token.
 
 ## Testing
 
-- Simulated data: all planted attacks detected. These were designed alongside the rules, so this shows the logic works, not how accurate it is.
-- Real Kali logs: a harmless `curl` request was flagged, and the Telegram alert arrived.
-- Windows Sysmon events are parsed, but have not been tested on real Windows logs.
-
-Detection and false-positive rates have not been measured.
+- **Simulated data:** all 5 planted attacks were detected out of 26 events. These attacks were designed alongside the rules, so this shows the logic works, not how accurate it is.
+- **Real Kali logs:** harmless `curl`, `wget` and `base64 -d` commands were flagged within seconds and sent to Telegram.
+- **False positives:** with a short baseline, normal activity can alert. For example, the desktop (`xfce4`) starting a shell was flagged MEDIUM. A longer baseline would reduce this.
+- **Not tested:** Windows Sysmon events are parsed but have not been tried on real Windows logs. Detection and false-positive rates have not been measured.
 
 ## Limitations
 
