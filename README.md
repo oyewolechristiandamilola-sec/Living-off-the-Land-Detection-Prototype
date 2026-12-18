@@ -27,7 +27,9 @@ Only Python 3 is needed. No Wazuh, and no real attacks are run.
 python3 lotl_monitor.py demo
 ```
 
-It generates simulated logs, learns the normal ones and checks a test set. It flags the 5 planted attacks out of 26 events.
+![Demo output](demo.png)
+
+It generates simulated logs (the kali, amaka and PC-FINANCE names are made up and the timestamps are fake), learns the normal ones and checks a test set. It flags the 5 planted attacks out of 26 events.
 
 ## Use it with real logs (Kali)
 
