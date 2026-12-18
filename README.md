@@ -67,6 +67,8 @@ sudo python3 lotl_monitor.py detect /var/ossec/logs/archives/archives.json
 sudo python3 lotl_monitor.py watch  /var/ossec/logs/archives/archives.json
 ```
 
+![Demo output](Lotl-detection-Img/demo.png)
+
 The audit rule is lost on reboot unless saved in `/etc/audit/rules.d/`. Full logging uses disk space, so turn it off when you are done.
 
 ## Telegram alerts (optional)
@@ -81,6 +83,8 @@ Create a bot with @BotFather, send it a message, and get your chat ID from the `
 chmod 600 telegram.json
 sudo python3 lotl_monitor.py telegram-test
 ```
+
+![Demo output](Lotl-detection-Img/demo.png)
 
 Alerts send hostnames and command lines to Telegram. Only some passwords and tokens are masked.
 
