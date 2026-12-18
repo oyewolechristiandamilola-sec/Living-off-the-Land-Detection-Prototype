@@ -103,7 +103,7 @@ Detection and false-positive rates have not been measured.
 
 Chain detection, file-change alerts, Windows testing and measured accuracy.
 
-## Do not commit
+<!-- ## Do not commit
 
 Add this to `.gitignore`, because these files can hold secrets or private activity:
 
@@ -114,3 +114,4 @@ telegram.json
 clean_logs.json
 sim_*.json
 ```
+-->
