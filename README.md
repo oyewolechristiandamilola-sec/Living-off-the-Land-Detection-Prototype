@@ -84,7 +84,7 @@ chmod 600 telegram.json
 sudo python3 lotl_monitor.py telegram-test
 ```
 
-![Demo output](Lotl-detection-Img/demo.png)
+![Telegram Alert output](Lotl-detection-Img/telegram-alert.png.png)
 
 Alerts send hostnames and command lines to Telegram. Only some passwords and tokens are masked.
 
