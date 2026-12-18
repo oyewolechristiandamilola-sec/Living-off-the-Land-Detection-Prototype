@@ -67,7 +67,7 @@ sudo python3 lotl_monitor.py detect /var/ossec/logs/archives/archives.json
 sudo python3 lotl_monitor.py watch  /var/ossec/logs/archives/archives.json
 ```
 
-![Demo output](Lotl-detection-Img/demo.png)
+![Live Watch output](Lotl-detection-Img/live-watch.png)
 
 The audit rule is lost on reboot unless saved in `/etc/audit/rules.d/`. Full logging uses disk space, so turn it off when you are done.
 
