@@ -102,16 +102,3 @@ Detection and false-positive rates have not been measured.
 ## Future work
 
 Chain detection, file-change alerts, Windows testing and measured accuracy.
-
-<!-- ## Do not commit
-
-Add this to `.gitignore`, because these files can hold secrets or private activity:
-
-```
-telegram.json
-*baseline.json
-*.json.gz
-clean_logs.json
-sim_*.json
-```
---> 
